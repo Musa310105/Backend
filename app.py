@@ -1,0 +1,26 @@
+from flask import Flask
+from flask_cors import CORS
+
+from routes.upload import upload_bp
+from routes.alerts import alerts_bp
+from routes.logs import logs_bp
+from routes.login import login_bp
+from routes.otp import otp_bp
+from routes.stats import stats_bp
+from routes.health import health_bp
+from routes.api_logs import api_logs_bp
+
+app = Flask(__name__)
+CORS(app)
+
+app.register_blueprint(upload_bp)
+app.register_blueprint(logs_bp)
+app.register_blueprint(alerts_bp)
+app.register_blueprint(login_bp)
+app.register_blueprint(otp_bp)
+app.register_blueprint(stats_bp)
+app.register_blueprint(health_bp)
+app.register_blueprint(api_logs_bp)
+
+if __name__ == "__main__":
+   app.run(host="0.0.0.0", port=5000, debug=True)
